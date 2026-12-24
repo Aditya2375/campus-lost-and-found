@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost &amp; Found - Campus Board</title>
+  <meta name="description" content="A campus lost and found board. Post what you lost, post what you found, search the board and claim your things.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#board">Lost<span class="brand-amp">&amp;</span>Found</a>
+      <p class="header-note">Campus board, Scaler School of Technology</p>
+      <button class="btn btn-dark" id="openPostButton" type="button">Post an item</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Noticeboard no. 05 / since 2026</p>
+        <h1>Lost something?<br><em>Found</em> something?</h1>
+        <p class="hero-text">Pin it to the board. Search what is already here, claim what is yours, and take it off the board once it is back in your hands.</p>
+      </div>
+      <aside class="counters" aria-label="Board summary">
+        <div class="counter">
+          <strong id="statOpen">0</strong>
+          <span>open items</span>
+        </div>
+        <div class="counter">
+          <strong id="statReturned">0</strong>
+          <span>returned</span>
+        </div>
+        <div class="counter">
+          <strong id="statClaims">0</strong>
+          <span>claims made</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="board-section" id="board">
+      <div class="wrap">
+
+        <div class="toolbar">
+          <div class="search-box">
+            <label for="searchInput">Search the board</label>
+            <input id="searchInput" type="search" placeholder="Black watch, water bottle, library, earphones" autocomplete="off">
+          </div>
+
+          <div class="type-tabs" role="group" aria-label="Filter by type">
+            <button class="tab is-active" type="button" data-type="all">All</button>
+            <button class="tab" type="button" data-type="lost">Lost</button>
+            <button class="tab" type="button" data-type="found">Found</button>
+            <button class="tab" type="button" data-type="mine">My posts</button>
+          </div>
+
+          <div class="filters">
+            <label for="categoryFilter">Category
+              <select id="categoryFilter">
+                <option value="all">Every category</option>
+              </select>
+            </label>
+            <label for="placeFilter">Place
+              <select id="placeFilter">
+                <option value="all">Every place</option>
+              </select>
+            </label>
+            <label for="sortSelect">Sort
+              <select id="sortSelect">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="claims">Most claims</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="result-row">
+          <p id="resultCount" aria-live="polite">0 items</p>
+          <button class="link-button" id="clearButton" type="button">Clear filters</button>
+        </div>
+
+        <div class="grid" id="itemGrid"></div>
+
+        <div class="empty" id="emptyState" hidden>
+          <p class="empty-title">Nothing on the board for that.</p>
+          <p class="empty-text">Try a shorter search word, or clear the filters and look again.</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Lost &amp; Found - a campus noticeboard for Scaler School of Technology, Bengaluru.</p>
+      <p>Everything you post stays in this browser.</p>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="postDialog">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2>Pin something to the board</h2>
+        <button class="icon-button" type="button" data-close aria-label="Close">Close</button>
+      </div>
+
+      <form id="postForm" novalidate>
+        <fieldset class="type-choice">
+          <legend>What are you posting?</legend>
+          <label class="choice">
+            <input type="radio" name="type" value="lost" checked>
+            <span>I lost something</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="type" value="found">
+            <span>I found something</span>
+          </label>
+        </fieldset>
+
+        <div class="form-grid">
+          <label class="field field-wide" for="postTitle">Item
+            <input id="postTitle" name="title" type="text" placeholder="Black Casio watch with a cracked strap" required>
+          </label>
+
+          <label class="field" for="postCategory">Category
+            <select id="postCategory" name="category" required></select>
+          </label>
+
+          <label class="field" for="postPlace">Place
+            <select id="postPlace" name="place" required></select>
+          </label>
+
+          <label class="field" for="postDate">Date
+            <input id="postDate" name="date" type="date" required>
+          </label>
+
+          <label class="field" for="postContact">Your contact
+            <input id="postContact" name="contact" type="text" placeholder="Phone number or email" required>
+          </label>
+
+          <label class="field field-wide" for="postDetails">Details
+            <textarea id="postDetails" name="details" rows="4" placeholder="Where exactly, what it looks like, anything that helps identify it." required></textarea>
+          </label>
+
+          <label class="field field-wide" for="postName">Your name
+            <input id="postName" name="name" type="text" placeholder="Name" required>
+          </label>
+        </div>
+
+        <p class="form-error" id="postError" hidden>Please fill every field before posting.</p>
+
+        <div class="sheet-actions">
+          <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+          <button class="btn btn-dark" type="submit">Post to the board</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="detailDialog">
+    <div class="sheet" id="detailBody"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
